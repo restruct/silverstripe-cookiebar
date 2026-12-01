@@ -30,24 +30,12 @@ class SiteTreeExtension extends Extension
         # Both checks (this one and dev/test below) now run inside SiteConfig::CookieBarRunOnInitScript()
         # through ScriptGuard::scriptsAllowed(), so a hand-placed $SiteConfig.CookieBarRunOnInitScript
         # gets them too.
-        //$controller = Controller::has_curr() ? Controller::curr() : null;
-//        $controller = (method_exists(Controller::class, 'has_curr') && !Controller::has_curr())
-//            ? null
-//            : Controller::curr();
-//        if ($controller instanceof Security) {
-//            return;
-//        }
 
         $SiteConf = SiteConfig::current_site_config();
         if (!$SiteConf) {
             $tags .= "\n<!-- " . self::class . ": no current SiteConfig found... -->";
             return;
         }
-
-        // Skip in dev/test unless explicitly enabled
-//        if (!Director::isLive() && !$SiteConf->CookieBarScriptsInDevTest) {
-//            return;
-//        }
 
         /** @var DBHTMLVarchar $jsRunOnInitScriptTag */
         if($jsRunOnInitScriptTag = $SiteConf->CookieBarRunOnInitScript()){

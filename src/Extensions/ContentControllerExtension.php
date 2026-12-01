@@ -33,19 +33,8 @@ namespace Restruct\CookieBar\Extensions {
             # empty stack; on SS5 curr() raises a warning in that case, so has_curr() is still asked
             # first wherever it exists (eg when a page is rendered from CLI with nothing pushed).
             # Both checks now live in ScriptGuard::scriptsAllowed(), shared with the on-init script paths.
-            //$controller = Controller::has_curr() ? Controller::curr() : null;
-//            $controller = (method_exists(Controller::class, 'has_curr') && !Controller::has_curr())
-//                ? null
-//                : Controller::curr();
-//            if ($controller instanceof Security) {
-//                return;
-//            }
 
             // Skip in dev/test unless explicitly enabled
-//            $siteConfig = SiteConfig::current_site_config();
-//            if (!Director::isLive() && !$siteConfig->CookieBarScriptsInDevTest) {
-//                return;
-//            }
             if (!ScriptGuard::scriptsAllowed()) {
                 return;
             }
@@ -58,13 +47,7 @@ namespace Restruct\CookieBar\Extensions {
                 if (CookieBarController::config()->get('sans_bs_css')) {
                     Requirements::css('restruct/silverstripe-cookiebar:client/dist/css/cookiebar-layout-sans-bs.css'); // non-bootstrap fallback layout (columns)
                 }
-//                if (CookieBarController::config()->get('sans_bs_css')) {
-//                    Requirements::css('restruct/silverstripe-cookiebar:client/dist/css/cookiebar-layout-sans-bs.css'); // non-bootstrap fallback layout (columns)
-//                } else {
-//                    Requirements::css('restruct/silverstripe-cookiebar:client/dist/css/cookiebar.css');
-//                }
 
-//                Requirements::javascript('restruct/silverstripe-cookiebar:client/dist/js/CookieBar.js');
                 Requirements::javascriptTemplate('restruct/silverstripe-cookiebar:client/dist/js/CookieBar.js',
                     [
                         'ConsentCookieKey'  => CookieBarController::getCookieName(),
@@ -73,12 +56,6 @@ namespace Restruct\CookieBar\Extensions {
 
                 // Inject optional JS code to run if/after consent
                 # Only defined here: CookieBar.js calls it when the visitor clicks Accept.
-//                if ($jsToRunIfConsent = SiteConfig::current_site_config()->CookieBarRunOnConsent) {
-//                    $jsToRunIfConsent = strip_tags($jsToRunIfConsent); // just to be sure no <html> gets included...
-//                    Requirements::customScript("function cookieBarRunIfConsent() {
-//                        {$jsToRunIfConsent}
-//                    }", 'cookiebar_run_if_consent');
-//                }
                 if ($runIfConsentFunction = self::runIfConsentFunction()) {
                     Requirements::customScript($runIfConsentFunction, 'cookiebar_run_if_consent');
                 }

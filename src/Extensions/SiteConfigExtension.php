@@ -75,6 +75,7 @@ namespace Restruct\CookieBar\Extensions {
 
             // https://developers.google.com/tag-platform/security/concepts/consent-mode
             // https://developers.google.com/tag-platform/security/guides/consent?consentmode=advanced#implementation_example
+            # Kept as a reference: the Google Consent Mode consent types and what each one covers
 //            $GoogleConsentModeTypes = [
 //                'analytics_storage' => 'Enables storage, such as cookies (web) or device identifiers (apps), related to analytics, for example, visit duration.',
 //                'ad_storage' => 'Enables storage, such as cookies (web) or device identifiers (apps), related to advertising.',
@@ -93,7 +94,6 @@ namespace Restruct\CookieBar\Extensions {
                 TextField::create('CookieMoreText', 'More Information Link Text'),
                 TreeDropdownField::create('CookiePageID', 'Cookie Information Page', SiteTree::class),
                 # No "(hidden on mobile)" any more: nothing in the module hides the content (#10).
-//                HTMLEditorField::create('CookieBarContent', 'Cookie bar Content (hidden on mobile)')->setRows(5),
                 HTMLEditorField::create('CookieBarContent', 'Cookie bar Content')->setRows(5),
                 $imageField,
                 TextareaField::create('CookieBarRunOnInit', 'Optional RAW JS code to run on page initialisation (before any other scripts)')
